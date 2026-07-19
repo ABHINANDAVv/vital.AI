@@ -600,7 +600,7 @@ if($('#mobileNav')) $('#mobileNav').addEventListener('change', (e) => setPanel(e
 
 // --- API Configuration ---
 // Change this URL to your deployed Render backend service (e.g. 'https://vital-ai-backend.onrender.com') when hosting on Render.
-const BACKEND_URL = 'http://localhost:8000';
+const BACKEND_URL = 'INSERT_BACKEND_URL_HERE'.startsWith('INSERT_') ? 'http://localhost:8000' : 'INSERT_BACKEND_URL_HERE';
 
 // --- API Fetch Helper (Handles Streaming) ---
 async function fetchStream(endpoint, payload, outputElement) {
