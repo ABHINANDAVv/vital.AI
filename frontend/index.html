@@ -598,10 +598,14 @@ function setPanel(id) {
 $$('.navbtn').forEach(btn => btn.addEventListener('click', () => setPanel(btn.getAttribute('data-nav'))));
 if($('#mobileNav')) $('#mobileNav').addEventListener('change', (e) => setPanel(e.target.value));
 
+// --- API Configuration ---
+// Change this URL to your deployed Render backend service (e.g. 'https://vital-ai-backend.onrender.com') when hosting on Render.
+const BACKEND_URL = 'http://localhost:8000';
+
 // --- API Fetch Helper (Handles Streaming) ---
 async function fetchStream(endpoint, payload, outputElement) {
   try {
-    const response = await fetch(`http://localhost:8000${endpoint}`, {
+    const response = await fetch(`${BACKEND_URL}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -752,7 +756,7 @@ if($('#chatForm')) $('#chatForm').addEventListener('submit', async (e) => {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 
   try {
-    const response = await fetch('http://localhost:8000/api/mind', {
+    const response = await fetch(`${BACKEND_URL}/api/mind`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: text })
